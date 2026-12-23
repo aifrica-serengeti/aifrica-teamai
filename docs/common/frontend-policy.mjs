@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SOLUTIONS = ['cmp', 'paas', 'agent-hub'];
+export const SOLUTIONS = ['cmp', 'paas', 'agent-hub', 'weaver'];
 const defaultDocsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export function frontendPolicy({ docsRoot = defaultDocsRoot, solution, local = null, inheritCommon } = {}) {
@@ -44,7 +44,7 @@ if (process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process
     const args = process.argv.slice(2);
     for (let i = 0; i < args.length; i++) {
       const flag = args[i];
-      if (!['--solution', '--local', '--inherit-common'].includes(flag) || !args[i + 1]) throw new Error('Usage: node frontend-policy.mjs --solution cmp|paas|agent-hub [--local <product>/.aifrica/frontend.json] [--inherit-common true|false]');
+      if (!['--solution', '--local', '--inherit-common'].includes(flag) || !args[i + 1]) throw new Error(`Usage: node frontend-policy.mjs --solution ${SOLUTIONS.join('|')} [--local <product>/.aifrica/frontend.json] [--inherit-common true|false]`);
       const value = args[++i];
       if (flag === '--solution') options.solution = value;
       if (flag === '--local') options.local = JSON.parse(fs.readFileSync(value, 'utf8'));

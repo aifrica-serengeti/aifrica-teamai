@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { ROOT } from './lib/config.mjs';
+import { ROOT, SOLUTIONS } from './lib/config.mjs';
 import { inspectFirstUse, loadComponentCatalogs } from '../docs/frontend/contracts/check-first-use.mjs';
 
 test('CMP shell contracts join common dependencies and remain isolated from other solutions', () => {
@@ -15,7 +15,7 @@ test('CMP shell contracts join common dependencies and remain isolated from othe
     assert.deepEqual(report.componentCatalogs, ['frontend/design/component-registry.json', 'cmp/design/component-registry.json']);
     for (const id of ['SNBV2', 'GlobalHeaderV1', 'Icon', 'Menu', 'Scrollbar', 'Avatar', 'Chip']) assert.equal(report.checks.find(check => check.id === `component:${id}`).status, 'missing', id);
     assert.equal(report.mappingInputsPresent, false);
-    for (const solution of ['paas', 'agent-hub']) {
+    for (const solution of SOLUTIONS.filter(solution => solution !== 'cmp')) {
       assert.equal(loadComponentCatalogs(path.join(ROOT, 'docs'), solution).components.length, solution === 'agent-hub' ? 125 : 51);
       assert.throws(() => inspectFirstUse({ productRoot: directory, solution, components: ['SNBV2'] }), /Unknown selected component ID/);
     }
@@ -103,7 +103,7 @@ test('Agent Hub extensions are discoverable only in its selected common bundle a
     assert.deepEqual(thinkingStatus.checks.filter(check => check.id.startsWith('component:')).map(check => check.id).sort(), ['component:AgentHubBrandMark', 'component:AgentHubThinkingStatus']);
     for (const container of [menu, picker, flyout, session, outputViewer, card, scrollbar, dialogFooter, snb, globalHeader, chatHeader, dialog]) assert.equal(container.checks.some(check => check.id === 'component:AgentHubThinkingStatus'), false);
 
-    for (const solution of ['cmp', 'paas']) {
+    for (const solution of SOLUTIONS.filter(solution => solution !== 'agent-hub')) {
       const catalog = loadComponentCatalogs(path.join(ROOT, 'docs'), solution);
       assert.equal(catalog.components.some(component => ids.includes(component.id)), false);
     }
@@ -162,13 +162,15 @@ test('disabled common inheritance works without frontend documents or its catalo
 test('a blank first-use product gets contracts, never a false parity claim', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aifrica-first-use-'));
   try {
-    const result = inspectFirstUse({ productRoot: root, solution: 'paas', components: ['Button'] });
-    assert.equal(result.checks.find(check => check.id === 'distributed-documents').status, 'pass');
-    assert.equal(result.mappingInputsPresent, false);
-    assert.equal(result.runtimeParityVerified, false);
-    assert.equal(result.visualParityVerified, false);
-    assert.equal(result.checks.find(check => check.id === 'component:Button').status, 'missing');
-    assert.equal(result.checks.find(check => check.id === 'component:Icon').status, 'missing');
+    for (const solution of SOLUTIONS) {
+      const result = inspectFirstUse({ productRoot: root, solution, components: ['Button'] });
+      assert.equal(result.checks.find(check => check.id === 'distributed-documents').status, 'pass');
+      assert.equal(result.mappingInputsPresent, false);
+      assert.equal(result.runtimeParityVerified, false);
+      assert.equal(result.visualParityVerified, false);
+      assert.equal(result.checks.find(check => check.id === 'component:Button').status, 'missing');
+      assert.equal(result.checks.find(check => check.id === 'component:Icon').status, 'missing');
+    }
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 

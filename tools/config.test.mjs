@@ -31,15 +31,16 @@ test('shared frontend is optional and can be disabled per product', () => {
   assert.throws(() => frontendPlan({ solution: 'cmp', inheritCommon: 'false' }), /boolean/);
 });
 
-test('frontend-common as the primary role delivers the complete CMP shared bundle', () => {
-  const standalone = selectedResources(ROOT, 'frontend-common', 'cmp');
-  const additional = selectedResources(ROOT, ['frontend', 'frontend-common'], 'cmp');
-  assert.deepEqual([...standalone.skills], ['frontend']);
-  assert.deepEqual([...standalone.docs], ['common', 'frontend', 'cmp']);
-  assert.deepEqual(standalone.skills, additional.skills);
-  assert.deepEqual(standalone.docs, additional.docs);
-  for (const namespace of ['common', 'frontend-common', 'cmp']) assert(standalone.knowledge.has(namespace));
-  for (const solution of ['paas', 'agent-hub']) assert.equal(standalone.docs.has(solution), false);
+test('frontend-common as the primary role delivers the complete shared bundle for each solution', () => {
+  for (const solution of SOLUTIONS) {
+    const standalone = selectedResources(ROOT, 'frontend-common', solution);
+    const additional = selectedResources(ROOT, ['frontend', 'frontend-common'], solution);
+    assert.deepEqual([...standalone.skills], ['frontend']);
+    assert.deepEqual([...standalone.docs], ['common', 'frontend', solution]);
+    assert.deepEqual(standalone.skills, additional.skills);
+    assert.deepEqual(standalone.docs, additional.docs);
+    for (const namespace of ['common', 'frontend-common', solution]) assert(standalone.knowledge.has(namespace));
+  }
 });
 
 test('each solution resolves without adopting a brand or another solution profile', () => {

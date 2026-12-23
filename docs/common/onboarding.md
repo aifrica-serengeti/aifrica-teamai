@@ -20,7 +20,7 @@ teamai doctor
 ```
 
 위 명령은 이 저장소의 파일이 원격에 게시된 후 실행한다. 현재 로컬 준비만으로 원격이 갱신되지는 않는다.
-`--project`를 `paas` 또는 `agent-hub`로 선택할 수 있다. backend 팀원은 `--role backend`를 쓴다.
+제품에 맞는 `--project` 값으로 `cmp`, `paas`, `agent-hub`, `weaver` 중 하나를 선택한다. backend 팀원은 `--role backend`를 쓴다.
 이 문서의 설치 명령은 사용자 환경을 바꾸므로 구성 문서를 읽는 것만으로 자동 실행하지 않는다.
 
 frontend 기본 역할에는 공용 스킬이 없다. 위의 추가 역할은 공용 묶음을 채택하는 경우에만 선택한다.
@@ -50,6 +50,7 @@ teamai doctor
 | frontend + frontend-common + cmp | 공용 7종 | common, frontend, cmp |
 | frontend + frontend-common + paas | 공용 7종 | common, frontend, paas |
 | frontend + frontend-common + agent-hub | 공용 7종 | common, frontend, agent-hub |
+| frontend + frontend-common + weaver | 공용 7종 | common, frontend, weaver |
 | frontend + 각 솔루션, 공용 꺼짐 | 공용 스킬 없음 | common, 선택 솔루션 |
 | backend + 각 솔루션 | 현재 backend 전용 스킬 없음 | common, backend, 선택 솔루션 |
 

@@ -2,7 +2,7 @@
 
 frontend 소속이라는 이유만으로 공용 스킬·디자인 시스템·기술·아키텍처를 상속하지 않는다.
 현재 솔루션의 `frontend.json` 또는 제품 `.aifrica/frontend.json`에서 `inheritCommon`을 선택한다.
-명시하지 않은 새 구성은 기본적으로 꺼짐이다. 기존 CMP·PaaS·Agent Hub는 기존 동작을 유지하도록 true다.
+명시하지 않은 새 구성은 기본적으로 꺼짐이다. CMP·PaaS·Agent Hub·Weaver는 공유 설정에 true를 명시한다.
 
 | 선택 | 실제 TeamAI 역할 | 공용 스킬·frontend 문서 |
 | --- | --- | --- |

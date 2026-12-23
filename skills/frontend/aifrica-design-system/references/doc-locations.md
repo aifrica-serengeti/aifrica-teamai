@@ -10,7 +10,7 @@ AGENTS.md와 `.aifrica/frontend.json`으로 작업 범위·솔루션을 확인�
 2. TeamAI로 설치된 경우 현재 checkout과 연결된 scope 설정의 `sharing.docs.localDir`를 먼저 확인한다. 기본 경로를 쓰면 프로젝트 root부터 상위 scope root의 `.teamai/docs/`를 탐색해
    `common/resolution.md`와 `frontend/README.md`가 있는 mirror를 찾는다. 작업 대상과 연결된 TeamAI scope만 사용한다.
    `docs/frontend/...`는 해당 mirror의 `frontend/...`, `docs/common/...`는 `common/...`로 해석한다.
-3. 발견한 `common/resolution.md`를 읽어 선택된 solution(CMP/PaaS/Agent Hub)의 `docs/<solution>/` 또는 mirror,
+3. 발견한 `common/resolution.md`를 읽어 선택된 솔루션의 `docs/<solution>/` 또는 mirror,
    `.aifrica/frontend.json`, documentOverrides와 source/registry/architecture mapping을 합성한다.
 4. local solution config의 `solution` 또는 현재 TeamAI project 설정으로 solution을 결정한다. source 경로·회사명·
    색상만으로 추측하지 않는다. 여러 solution이 선택될 때는 해당 frontend package의 설정을 우선하고 충돌을 알린다.
