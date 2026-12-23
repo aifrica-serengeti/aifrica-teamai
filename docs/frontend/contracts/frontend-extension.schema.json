@@ -16,7 +16,8 @@
       "enum": [
         "cmp",
         "paas",
-        "agent-hub"
+        "agent-hub",
+        "weaver"
       ]
     },
     "status": {

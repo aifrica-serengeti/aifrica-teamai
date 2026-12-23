@@ -48,7 +48,7 @@ teamai doctor
 | 옵션 | 의미와 선택 방법 |
 | --- | --- |
 | `--role frontend-common` | Frontend 공용 스킬 7종을 받습니다. 공용 없이 사용하려면 아래 해제 안내를 참고해 주세요. |
-| `--project cmp` | CMP 가이드를 받습니다. PaaS는 `paas`, Agent Hub는 `agent-hub`로 바꿔 주세요. |
+| `--project cmp` | CMP 가이드를 받습니다. PaaS는 `paas`, Agent Hub는 `agent-hub`, Weaver는 `weaver`로 바꿔 주세요. |
 | `--agent codex,claude` | 두 도구에 설치합니다. 하나만 쓰면 `codex` 또는 `claude`, Cursor는 `cursor`를 지정해 주세요. |
 
 `frontend-common`만 선택해도 공용 스킬을 받을 수 있어요. `frontend` 역할을 따로 추가할 필요는 없어요.
@@ -97,7 +97,7 @@ teamai doctor
 다른 솔루션으로 바꾸고 싶다면 다음처럼 변경할 수 있어요.
 
 ```bash
-# 현재 프로젝트에서 받을 솔루션을 PaaS로 바꿉니다. CMP는 cmp, Agent Hub는 agent-hub를 사용하세요.
+# 현재 프로젝트에서 받을 솔루션을 PaaS로 바꿉니다.
 teamai projects set paas
 
 # 변경한 솔루션의 가이드를 반영합니다.
@@ -159,7 +159,7 @@ teamai pull --force
 | --- | --- |
 | 공용 스킬의 작업 절차 | `skills/frontend/` |
 | 공용 디자인 시스템·페이지·아키텍처 가이드 | `docs/frontend/` |
-| CMP·PaaS·Agent Hub별 추가 기준 | `docs/cmp/`, `docs/paas/`, `docs/agent-hub/` |
+| 솔루션별 추가 기준 | `docs/cmp/`, `docs/paas/`, `docs/agent-hub/`, `docs/weaver/` |
 | 역할·솔루션별 배포 범위 | `manifest/roles.yaml`, `manifest/projects.yaml` |
 | 제품 하나의 테마·컴포넌트 연결·공용 사용 여부 | 제품의 `.aifrica/frontend.json`과 제품 문서 |
 

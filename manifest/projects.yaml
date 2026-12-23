@@ -15,3 +15,8 @@ projects:
     resources:
       knowledge: [agent-hub]
       docs: [agent-hub]
+  - id: weaver
+    name: Weaver
+    resources:
+      knowledge: [weaver]
+      docs: [weaver]

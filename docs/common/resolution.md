@@ -25,7 +25,7 @@ backend 작업은 `backend/README.md`와 제품의 backend 계약을 읽고 fron
 1. 사용자의 명시적 요청·제약과 적용되는 저장소 지침을 확인한다.
 2. TeamAI 역할을 확인한다. `frontend`는 업무 역할이고, 공용 묶음은 `frontend-common` 추가 역할이다.
 3. 로컬 `.aifrica/frontend.json`의 `solution`, 또는 TeamAI에서 이 checkout이 선택한 단일
-   프로젝트 `cmp`, `paas`, `agent-hub`로 솔루션을 식별한다. 둘이 다르면 조용히 합치지 말고 원인을 확인한다.
+   프로젝트로 솔루션을 식별한다. 둘이 다르면 조용히 합치지 말고 원인을 확인한다.
 4. `common/README.md`와 솔루션 `README.md`, `extension.md`, `frontend.json`을 먼저 읽는다.
    로컬 `inheritCommon`이 있으면 솔루션 기본값보다 우선한다. [묶음 선택](./frontend-bundle.md)으로 실제 역할도 맞춘다.
 5. 공용을 켜고 frontend-common 역할을 선택한 경우에만 `frontend/README.md`, `frontend/ai-prompt.md`를 읽는다.
