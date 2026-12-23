@@ -50,7 +50,7 @@ test('each solution resolves without adopting a brand or another solution profil
     assert.equal(effective.status, 'draft');
     assert.equal(effective.profile, undefined);
     assert.deepEqual(effective.components, {});
-    assert.deepEqual(effective.tokens.brand ?? {}, {});
+    assert.deepEqual(effective.tokens.brand, {});
     assert.deepEqual(layers, [`docs/${solution}/frontend.json`]);
   }
 });
